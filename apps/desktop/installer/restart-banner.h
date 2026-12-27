@@ -4,7 +4,7 @@
 #include "restart-text.h"
 namespace restart_banner {
 constexpr wchar_t stateKey[] = L"HarnessInstaller.RestartBanner";
-constexpr wchar_t productName[] = L"星枢";
+constexpr wchar_t productName[] = L"\u661f\u67a2";
 constexpr int iconId = 0xffff, titleId = 76, bodyId = 1030;
 constexpr UINT_PTR motionTimer = 1;
 struct Style {

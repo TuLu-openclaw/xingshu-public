@@ -154,7 +154,7 @@ inline void DrawIdentity(Gdiplus::Graphics& g, ui::Fonts& fonts, Sequence& seque
     else sequence.Draw(g, ui::RectF(92, 31, 128, 128), frame);
     Gdiplus::Font title(&fonts.family, 32, Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
     const auto minor = !dark && shade > .1 ? 0xff202020 : palette.secondary;
-    ui::DrawText(g, L"星枢", title, ui::RectF(29, 195, 274, 54), palette.ink);
+    ui::DrawText(g, L"\u661f\u67a2", title, ui::RectF(29, 195, 274, 54), palette.ink);
     ui::DrawText(g, copy.slogan, fonts.body, ui::RectF(31, 277, 260, 48), minor);
     Gdiplus::Pen separator(Gdiplus::Color(dark ? 0xff484848 : 0xffc6c6c6), 1.f);
     g.DrawLine(&separator, 32, 341, kPanel - 32, 341);
@@ -165,7 +165,7 @@ inline void DrawIdentity(Gdiplus::Graphics& g, ui::Fonts& fonts, Sequence& seque
 inline void DrawDetails(Gdiplus::Graphics& g, ui::Fonts& fonts, const ui::Palette& palette, const Copy& copy) {
     const auto ink = palette.ink;
     ui::DrawText(g, copy.heading, fonts.display, ui::RectF(0, 4, 400, 46), ink);
-    const WCHAR* labels[] = { L"核心版本", L"强化组件", L"运行平台" };
+    const WCHAR* labels[] = { L"\u6838\u5fc3\u7248\u672c", L"\u5f3a\u5316\u7ec4\u4ef6", L"\u8fd0\u884c\u5e73\u53f0" };
     const WCHAR* values[] = { copy.kernel.c_str(), copy.purge.c_str(), L"x64" };
     for (int i = 0; i < 3; ++i) {
         const ui::REAL y = 65.f + 34.f * i;
