@@ -5,7 +5,8 @@
   "private": true,
   "license": "GPL-3.0-or-later",
   "author": {
-    "name": "星枢"
+    "name": "星枢",
+    "email": "xingshu@xingshu.invalid"
   },
   "type": "module",
   "main": "lib/main.js",
