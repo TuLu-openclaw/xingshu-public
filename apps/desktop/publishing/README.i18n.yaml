@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/desktop/publishing/README.md
+/:
+  en: d17fdcb6d10bbbf5
+  zh: 52b813dfe6b7f944
+/dshu-publication:
+  en: 7d5aec30d920e08e
+  zh: 58e7caa51113eb9e
+/dshu-publication/summary:
+  en: 6a25646797c446bf
+  zh: 98885912cb5068c5
+/dshu-publication/distribution:
+  en: a21212c2ae925c60
+  zh: 6a359a0402d7ee34
+/dshu-publication/retired-upstream-tools:
+  en: 62048cb5304df9e3
+  zh: 060f0ca43865fb04

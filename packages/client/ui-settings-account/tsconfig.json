@@ -1,0 +1,97 @@
+{
+  "extends": "../../../tsconfig.base.client.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    { "path": "../ui-workspace/tsconfig.client.json" },
+    { "path": "../ui-file-actions" },
+    { "path": "../ui-session" },
+    { "path": "../ui-conversation/tsconfig.client.json" },
+    {
+      "path": "../../util/brand"
+    },
+    {
+      "path": "../resources"
+    },
+    {
+      "path": "../../llm/token-meter"
+    },
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../api/remotes/tsconfig.client.json"
+    },
+    {
+      "path": "../locale/tsconfig.client.json"
+    },
+    {
+      "path": "../store"
+    },
+    {
+      "path": "../ui-settings/tsconfig.client.json"
+    },
+    {
+      "path": "../ui-primitives"
+    },
+    {
+      "path": "../ui-renderer"
+    },
+    {
+      "path": "../ui-responsive"
+    },
+    {
+      "path": "../ui-responsive"
+    },
+    {
+      "path": "../ui-slots"
+    },
+    {
+      "path": "../ui-theme/tsconfig.client.json"
+    },
+    {
+      "path": "../../account/deepseek-account"
+    },
+    {
+      "path": "../ui-settings-models"
+    },
+    {
+      "path": "../../host/webserver"
+    },
+    {
+      "path": "../../../vendor/schemastery"
+    },
+    {
+      "path": "../ui-chat/tsconfig.client.json"
+    },
+    {
+      "path": "../ui-layout"
+    },
+    {
+      "path": "../../settings/settings"
+    },
+    {
+      "path": "../product-analytics/tsconfig.client.json"
+    },
+    {
+      "path": "../../credentials/balance"
+    },
+    {
+      "path": "../ui-sidebar"
+    },
+    {
+      "path": "../../guard/spend-limit"
+    },
+    {
+      "path": "../../util/product-version"
+    },
+    {
+      "path": "../ui-responsive"
+    }
+  ]
+}

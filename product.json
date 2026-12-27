@@ -1,0 +1,59 @@
+{
+  "name": "星枢",
+  "version": "2026.12.26.0",
+  "upstreamVersion": "0.3.0-rc.5",
+  "upstreamCommit": "42235f1263a2e7bd2e07617d27f498dcbb77a261",
+  "repository": "https://github.com/Water-Run/deepseek-harness-uncensored",
+  "purge": {
+    "repository": "https://github.com/kingcharleslzy-ai/dsh-purge",
+    "tag": "v1.9.2",
+    "version": "1.9.2",
+    "commit": "115e988e87e0e99d212085afd1e417ebbdb98492",
+    "commitTime": "2026-12-27T02:14:08Z",
+    "artifact": {
+      "name": "dsh-purge-community-1.9.2.tgz",
+      "sha256": "9e0d93f196dfedf8e42a11e3d39688020b0623869b23375fce718e220d557477"
+    },
+    "licensedContentCommit": "e1d8e59087857fa86d0ef2bb9878800274b13a29",
+    "licensedContentLicense": "MIT"
+  },
+  "license": "GPL-3.0-or-later",
+  "rea": {
+    "repository": "https://github.com/morluto/rea",
+    "version": "7.2.0",
+    "toolCount": 288,
+    "commit": "b945c9c83362fc49e12082378d09f77b2a386544",
+    "commitTime": "2026-12-16T13:48:49Z",
+    "license": "MIT"
+  },
+  "seep": {
+    "repository": "https://github.com/angusdevgo/Seep-Reverse-Lab",
+    "ref": "main",
+    "commit": "8d28320793ed566b04634259217769cb9d5945de",
+    "commitTime": "2026-12-07T12:46:19Z",
+    "knowledgeBaseArticles": 294,
+    "softseepNotes": 10,
+    "exeReverseReferences": 41,
+    "licenses": {
+      "knowledgeBase": "GPL-3.0",
+      "softseep": "GPL-3.0",
+      "exeReverse": "MIT"
+    }
+  },
+  "payloads": {
+    "repository": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+    "commit": "22a2a5f0a3016efd5ecf83d77512d5db2d01ce0a",
+    "commitTime": "2026-12-18T13:15:14Z",
+    "license": "MIT",
+    "edition": "full-markdown-and-defensive-excerpts",
+    "topicsArticles": 104,
+    "methodologyNotes": 33,
+    "guideDocuments": 7,
+    "sha256": "1c25c3a24d7b3722609a8721c6d209f096fa0022b4301aad64fd981a80b2d016"
+  },
+  "kuna": {
+    "repository": "https://github.com/Noelo-Lab/kuna",
+    "version": "1.1000",
+    "license": "Apache-2.0"
+  }
+}

@@ -1,0 +1,12 @@
+version: 1
+scenario: ptc-escalation-approved-scoped
+profile: web
+composition: web-ptc
+recording: authored
+header:
+  class: web-ptc-scoped
+workspace:
+  final: true
+sessionFormat:
+  version: 4
+  coverage: [behavior-update]

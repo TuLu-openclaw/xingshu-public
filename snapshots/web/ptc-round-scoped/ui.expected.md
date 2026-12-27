@@ -1,0 +1,57 @@
+- banner:
+  - navigation "Session hierarchy": "Using ONE run_code program: run"
+  - 'button "Conversation mode: PTC mode" [disabled]': PTC mode
+  - button "Side question"
+  - button "Session panel" [expanded]
+  - button "More actions"
+  - button "Open right sidebar"
+  - tablist:
+    - tab "Chat" [selected]
+    - tab "Trajectory"
+    - tab "Costs"
+  - button "More conversation views"
+- complementary "Session panel":
+  - region "Environment":
+    - heading "Environment" [level=2]:
+      - button "Environment" [expanded]
+    - text: workspace
+    - button "Edit workspace"
+    - text: workspace {{cwd}}
+- text: "Using ONE run_code program: run bash `echo CODE_ROUND_OK`, then read the file missing.txt catching its error in the program. Use `inspect(...)` to display an object with both outcomes. Then reply DONE and stop. {{clock}}"
+- button "Copy"
+- status: Completed
+- button "Completed in {{duration}}" [expanded]
+- button "Ran code, ran commands, read files" [expanded]
+- button "Context injection runtime-context"
+- button "Context injection skill-catalog"
+- button "Context injection time-context"
+- 'button "Think The user wants me to write a single `run_code` program that:"'
+- button "Tool call ×2 Run bash echo and catch missing file read" [expanded]
+- button "Source code"
+- button "Bash Echo CODE_ROUND_OK" [expanded]
+- text: Done workspace echo CODE_ROUND_OK
+- button "Copy"
+- text: CODE_ROUND_OK
+- button "Inspect"
+- text: Failed
+- 'button "Read Error: cannot read \"{{cwd}}/workspace/missing.txt\": not found"'
+- button "Think The program ran successfully. Let me now reply DONE as instructed."
+- paragraph: DONE
+- button "Copy"
+- button "Good response"
+- button "Bad response"
+- button "Branch into a new conversation"
+- text: {{clock}}
+- textbox "Message or run a task, / commands, @ files or sessions"
+- button "Add files or run commands"
+- 'button "Access mode, current: Full access"': Full access
+- button "Select model, current DeepSeek-V4-Flash": DeepSeek-V4-Flash
+- button "Send message" [disabled]
+- button "Quick ask"
+- button "Side chat"
+- button "Goal"
+- 'button "Turns: 1 · Steps: 2 · {{throughput}} tok/s"': "Turns: 1 · Steps: {{throughput}} tok/s"
+- button "17.5K tok · Cache hit 52%": 17.5K tokCache hit 52%
+- 'button "Conversation cost: ￥0.02"': ￥0.02
+- 'button "Spending limits: Off"': "Off"
+- button "7% of context used": 7%

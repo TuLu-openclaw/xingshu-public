@@ -1,0 +1,85 @@
+.indicator {
+  display: inline-grid;
+  grid-template-columns: 14px max-content;
+  align-items: center;
+  column-gap: 4px;
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary-new-colorprimary-new-color) 20%, transparent);
+  border-radius: var(--dsw-radius-sm);
+  color: var(--dsw-alias-brand-primary-new-colorprimary-new-color);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary-new-colorprimary-new-color) 8%, transparent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.progress {
+  min-inline-size: calc(3ch + 1em);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.badge {
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-brand-primary-new-colorprimary-new-color);
+}
+
+.errorDot { background: currentColor; width: 6px; height: 6px; border-radius: 50%; corner-shape: round; }
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+.indicator[aria-disabled="true"] {
+  cursor: default;
+}
+/* Bright machined metal plate for the download and install entry: luminous silver-platinum in light, satin titanium in dark. */
+.metal {
+  padding: 0 10px;
+  border: 1px solid transparent;
+  color: var(--dsw-alias-update-metal-label);
+  background-color: transparent;
+  background-image:
+    var(--dsw-gradient-update-metal-sheen),
+    var(--dsw-gradient-update-metal-fill),
+    var(--dsw-gradient-update-metal-border);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow: var(--dsw-shadow-update-metal);
+  transition: box-shadow 180ms ease, transform 120ms ease, filter 160ms ease;
+}
+
+@media (hover: hover) {
+  .metal:not([aria-disabled="true"]):hover {
+    background-image:
+      var(--dsw-gradient-update-metal-sheen-hover),
+      var(--dsw-gradient-update-metal-fill-hover),
+      var(--dsw-gradient-update-metal-border);
+    box-shadow: var(--dsw-shadow-update-metal-hover);
+  }
+}
+
+.metal:not([aria-disabled="true"]):active { transform: translateY(.5px); filter: brightness(.97); }
+@media (prefers-reduced-motion: reduce) { .metal { transition: none; } }
+@media (forced-colors: active) {
+  .metal { border-color: ButtonBorder; background-image: none; box-shadow: none; }
+}

@@ -1,0 +1,62 @@
+- dialog "Settings":
+  - text: Settings
+  - navigation:
+    - button "General"
+    - button "Models"
+    - button "Modes"
+    - button "Plugins"
+  - button "Open configuration file"
+  - button "Close"
+  - heading "General" [level=2]
+  - text: Language
+  - button "English"
+  - text: Default session permission Choose the default permission mode for new sessions
+  - button "Full access"
+  - text: "Cross-conversation memory Allow conversations to save and recall facts and preferences within their workspace and mode. Off by default. Stored records: 0"
+  - button "Manage memory"
+  - switch "Cross-conversation memory"
+  - text: Appearance
+  - paragraph: Choose the light or dark theme for the interface.
+  - radiogroup "Appearance":
+    - radio "Sunrise & sunset By time" [checked]
+    - radio "System Match system"
+    - radio "Light Always light"
+    - radio "Dark Always dark"
+  - text: Location
+  - button "Location": Automatic (time zone)
+  - paragraph: Estimated for Shanghai, the time zone's representative city Sunrise {{clock}} AM · Sunset {{clock}} PM
+  - paragraph: A time zone only maps to a representative city, not your actual position, so times are estimates.
+  - text: Font size Only affects conversation content 14
+  - button "Increase font size"
+  - button "Decrease font size"
+  - text: px
+  - button "More font settings"
+  - text: Work details Choose how much detail to show for tool calls
+  - button "Verbose"
+  - text: When to Collapse Work Details Choose when to automatically collapse work details
+  - button "On next message"
+  - text: Personalized recommendations Shows recommendation cards below the answer for what you want from DSH
+  - button "About personalized recommendations"
+  - switch "Personalized recommendations" [checked]
+  - text: Show coding view Shows trajectory, code diffs, and all Agent presets
+  - switch "Show coding view" [checked]
+  - text: Keyboard shortcuts
+  - paragraph: View and edit available shortcuts and input actions
+  - button "Edit shortcuts"
+  - text: Send behavior while busy What Enter and the Send button do while the agent is running; Cmd/Ctrl+Enter uses the other behavior
+  - button "Steer"
+  - text: Input prediction Uses your draft and context to predict the next words. Tab fills without sending. Predictions use the current model and are billed.
+  - switch "Input prediction" [checked]
+  - text: Confirm sensitive actions On by default. When on, entering Security mode, changing an existing conversation and similar actions ask for a countdown or a typed statement first. Turning it off removes those dialogs for every mode.
+  - switch "Confirm sensitive actions" [checked]
+  - text: Performance & usage Choose how much performance and usage information to show
+  - button "Detailed"
+  - text: Quick-question reasoning One-shot /btw questions use low reasoning by default for faster answers; the main conversation and side questions are not affected.
+  - button "Low"
+  - text: "Clear side context when closed Off by default: reopen to continue. When enabled, closing the tab clears the side conversation. The main conversation is unchanged. You can also use /clear inside the side conversation."
+  - switch "Clear side context when closed"
+  - text: Model source notices Show a notice when a conversation opens or switches to a non-DeepSeek model or a third-party route.
+  - switch "Model source notices" [checked]
+  - text: Upload session log when using the official model API Help improve DeepSeek models and products.
+  - switch "Upload session log when using the official model API"
+  - text: "Current version: {{version}}"

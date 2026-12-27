@@ -1,0 +1,37 @@
+/* Confirmation content inside the shared About-style card shell. */
+body.update-card main:focus, body.update-card main:focus-visible { outline: none; }
+h1 { margin: 0; padding-right: 40px; font-size: 18px; font-weight: 500; line-height: 26px; overflow-wrap: anywhere; }
+p { margin: 12px 0 0; font-size: 14px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#actions { flex-direction: column; padding-top: 20px; }
+#actions button { min-height: 44px; }
+details { margin-top: 12px; font-size: 13px; line-height: 20px; }
+summary { cursor: pointer; color: var(--dsw-alias-label-secondary); }
+pre {
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 10px;
+  max-height: min(180px, 30vh);
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--dsw-alias-markdown-code-block);
+  font: 12px/18px monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 480px) { pre { max-height: none; overflow: visible; } }
+
+button[aria-busy="true"] { opacity: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+button[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: reload-spin 800ms linear infinite;
+}
+@keyframes reload-spin { to { transform: rotate(360deg); } }
+
+body.update-dialog { opacity: 0; transition: opacity 150ms ease; }
+body.update-dialog.visible { opacity: 1; }
+@starting-style { body.update-dialog.visible { opacity: 0; } }

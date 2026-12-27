@@ -1,0 +1,4 @@
+- dialog "星枢":
+  - heading "星枢" [level=2]
+  - paragraph: 更自由的探索未至之境
+  - button "登录"

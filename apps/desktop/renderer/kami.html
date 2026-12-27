@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星枢 · 卡密验证</title>
+  <link rel="stylesheet" href="kami.css">
+  <script defer src="kami.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar-brand" aria-label="星枢">
+        <span class="mini-star" aria-hidden="true">✦</span>
+        <span>星枢</span>
+        <span class="titlebar-en">XINGSHU</span>
+      </div>
+      <button id="close" class="icon-button" type="button" aria-label="退出星枢" title="退出">×</button>
+    </header>
+
+    <main class="content">
+      <section class="hero" aria-labelledby="heading">
+        <div class="orb" aria-hidden="true">
+          <span class="ring ring-one"></span>
+          <span class="ring ring-two"></span>
+          <span class="orb-star">✦</span>
+          <span class="satellite s1"></span>
+          <span class="satellite s2"></span>
+          <span class="satellite s3"></span>
+        </div>
+        <p class="eyebrow">星枢 · 桌面端</p>
+        <h1 id="heading">激活星枢</h1>
+        <p class="lead">输入你的卡密，点亮工作台。</p>
+      </section>
+
+      <form id="form" class="activation" novalidate>
+        <label for="card">卡密</label>
+        <div class="input-shell">
+          <span class="key-icon" aria-hidden="true"></span>
+          <input id="card" name="card" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" placeholder="请输入卡密" aria-describedby="status" autofocus>
+          <button id="clear" class="clear-button" type="button" aria-label="清空卡密" title="清空">×</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite" data-tone="idle"></p>
+        <button id="submit" class="primary" type="submit">
+          <span class="button-label">验证并进入</span>
+          <span class="button-hint" aria-hidden="true">Enter</span>
+        </button>
+      </form>
+
+      <footer class="footnote">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>卡密验证由微验服务提供，验证成功后自动记住本机</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
