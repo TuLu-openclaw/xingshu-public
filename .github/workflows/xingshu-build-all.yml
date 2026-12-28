@@ -30,7 +30,9 @@ jobs:
   windows-x64:
     name: Windows x64 installer
     if: inputs.target == 'all' || inputs.target == 'windows-x64'
-    runs-on: windows-latest
+    # Keep the packaged Windows native runtime on the VS2022 toolchain. The
+    # windows-latest image moved to VS2026 without the x64 Spectre libraries.
+    runs-on: windows-2022
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
