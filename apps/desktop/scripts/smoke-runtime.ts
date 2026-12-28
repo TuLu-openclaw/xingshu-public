@@ -305,8 +305,10 @@ export function apply(ctx) {
       throw new Error('desktop runtime: packaged frontend smoke failed')
     }
     const pluginResponse = await fetch(new URL('/desktop-smoke', ready.url), { headers: { cookie } })
-    if (!pluginResponse.ok || await pluginResponse.text() !== 'plugin route ready') {
-      throw new Error(`desktop runtime: smoke plugin did not serve its readiness response (HTTP ${pluginResponse.status})`)
+    const pluginBody = await pluginResponse.text()
+    if (!pluginResponse.ok || pluginBody !== 'plugin route ready') {
+      const stderr = host.stderrTail()
+      throw new Error(`desktop runtime: smoke plugin did not serve its readiness response (HTTP ${pluginResponse.status}; body ${JSON.stringify(pluginBody.slice(0, 200))})${stderr === '' ? '; host stderr was empty' : `; host stderr:\n${stderr}`}`)
     }
     const presetResponse = await fetch(new URL('/desktop-smoke-presets', ready.url), { headers: { cookie }, signal: AbortSignal.timeout(30000) })
     if (!presetResponse.ok) throw new Error(`desktop runtime: preset inspection failed: ${await presetResponse.text()}`)
