@@ -18,6 +18,11 @@ on:
           - macos-arm64
           - macos-x64
           - android-arm64
+      build_version:
+        description: 'Optional calendar build version (YYYY.MM.DD.N), or auto'
+        required: false
+        default: auto
+        type: string
 
 permissions:
   contents: read
@@ -68,7 +73,7 @@ jobs:
           PYTHON: ${{ steps.python.outputs.python-path }}
           npm_config_python: ${{ steps.python.outputs.python-path }}
           NODE_GYP_FORCE_PYTHON: ${{ steps.python.outputs.python-path }}
-        run: pnpm run package:desktop:win:x64:unsigned
+        run: pnpm run package:desktop:win:x64:unsigned -- --build-version ${{ inputs.build_version }}
       - name: List package artifacts
         if: always()
         shell: pwsh
@@ -114,7 +119,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build official-layout Linux x64 packages
-        run: pnpm run package:desktop:linux:x64:unsigned
+        run: pnpm run package:desktop:linux:x64:unsigned -- --build-version ${{ inputs.build_version }}
       - name: List package artifacts
         if: always()
         run: find apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts -type f -printf '%f %s bytes\n' || true
@@ -160,7 +165,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build official-layout Linux arm64 packages
-        run: pnpm run package:desktop:linux:arm64:unsigned
+        run: pnpm run package:desktop:linux:arm64:unsigned -- --build-version ${{ inputs.build_version }}
       - name: List package artifacts
         if: always()
         run: find apps/desktop/.desktop-build/targets/linux-arm64/unsigned-artifacts -type f -printf '%f %s bytes\n' || true
@@ -200,7 +205,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build official-layout macOS arm64 packages
-        run: pnpm run package:desktop:mac:arm64:unsigned
+        run: pnpm run package:desktop:mac:arm64:unsigned -- --build-version ${{ inputs.build_version }}
       - name: List package artifacts
         if: always()
         run: find apps/desktop/.desktop-build/targets/mac-arm64/unsigned-artifacts -type f -exec ls -lh {} + || true
@@ -239,7 +244,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build official-layout macOS x64 packages
-        run: pnpm run package:desktop:mac:x64:unsigned
+        run: pnpm run package:desktop:mac:x64:unsigned -- --build-version ${{ inputs.build_version }}
       - name: List package artifacts
         if: always()
         run: find apps/desktop/.desktop-build/targets/mac-x64/unsigned-artifacts -type f -exec ls -lh {} + || true
