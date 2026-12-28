@@ -135,7 +135,11 @@ function interpretPayload(text: string, now: () => number): KamiVerification {
   const rawCode = parsed.code
   const code = typeof rawCode === 'number' ? rawCode
     : typeof rawCode === 'string' && /^-?\d+$/u.test(rawCode.trim()) ? Number(rawCode.trim()) : undefined
-  if (code === 200) return { ok: true, verifiedAt: now() }
+  // WeiYan's kmlogon endpoint reports a successful login with 78562 (not
+  // HTTP-style 200). Older protocol adapters also use 200, so accept both.
+  // Keep this check ahead of message formatting: success carries a structured
+  // msg object (entitlement metadata), not a user-facing error string.
+  if (code === 200 || code === 78562) return { ok: true, verifiedAt: now() }
   if (code === undefined) return failure('service', '验证服务返回了无法识别的数据，请稍后重试')
   const known: Record<number, string> = {
     149: '卡密不存在，请检查后重试',

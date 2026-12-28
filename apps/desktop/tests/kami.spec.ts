@@ -66,6 +66,38 @@ describe('XingShu micro-verification client', () => {
     await expect(verifyKami('XS-CARD-123', { fetch })).resolves.toMatchObject({ ok: true })
   })
 
+  it('accepts the kmlogon success code 78562 with its structured entitlement payload', async () => {
+    const { fetch, calls } = responseFetch(encodeResponse({
+      code: 78562,
+      msg: {
+        id: 12592679,
+        kmtype: 'longuse',
+        token: 'XS-TEST-TOKEN',
+        note: '',
+        ktype: 'code',
+        vip: 4102243200,
+      },
+      time: 1_700_000_000,
+      check: 'XS-TEST-CHECK',
+    }))
+    const result = await verifyKami('XS-CARD-123', {
+      markcode: 'xs-test-device', fetch, nowMillis: () => 1_700_000_000_123,
+      request: { nowSeconds: 1_700_000_000, value: 7 },
+    })
+    expect(result).toEqual({ ok: true, verifiedAt: 1_700_000_000_123 })
+    expect(calls).toHaveBeenCalledOnce()
+  })
+
+  it('accepts the kmlogon success code when returned as a decimal string', async () => {
+    const { fetch } = responseFetch(encodeResponse({
+      code: '78562',
+      msg: { id: 1, kmtype: 'longuse', token: 'XS-TEST-TOKEN', vip: 4102243200 },
+      time: 1_700_000_000,
+      check: 'XS-TEST-CHECK',
+    }))
+    await expect(verifyKami('XS-CARD-123', { fetch })).resolves.toMatchObject({ ok: true })
+  })
+
   it('reports a rejected card using the service message', async () => {
     const { fetch } = responseFetch(encodeResponse({ code: 149, msg: '卡密不存在', time: 1_700_000_000 }))
     const result = await verifyKami('XS-TEST-INVALID-0000', { fetch, nowMillis: () => 1_700_000_000_000 })
