@@ -7,8 +7,8 @@ f8c984e68269df3df2efae9f2835a9d9af381a8f80d08b34160772bc16cd0910  pool/main/b/ba
 7b904d820c34b6c043067ca3c8cb67465413ea5eae3f529a0e05a9ae0df2b89a  pool/main/b/bzip2/bzip2_1.0.8-8_aarch64.deb
 1a44821b7573ab8e1df88a517e7201954b77eb99f9368af0ba05d2cdf9a23b3e  pool/main/b/bzip2/bzip2_1.0.8-8_x86_64.deb
 88f0589eed0543064cf74b3c327e5dfe17a83dd00081e285c778872fddce7540  pool/main/c/ca-certificates/ca-certificates_1:2026.12.03_all.deb
-1ea5ec10c723e55e791a519b0b46a295c22b3cd37939ebedb2352a27f439f522  pool/main/c/coreutils/coreutils_9.12-1_aarch64.deb
-bd865bd3f9f5b55f578c3e84f831eb62ae9faa114e4465484cb7292fb0992af3  pool/main/c/coreutils/coreutils_9.12-1_x86_64.deb
+ab54acda47aad271a4d5c0d45535ea85d965f7030e251313ec5fcfa61676e788  pool/main/c/coreutils/coreutils_9.13_aarch64.deb
+67d874c3a05bda3fd77cfde9714b2dabd62886acf1c7c41faa5d982057f33ad4  pool/main/c/coreutils/coreutils_9.13_x86_64.deb
 cce9ea69a61eef29e6343200f40a85d1a2192f7f62022a5327e21c03f79fe2c2  pool/main/c/curl/curl_8.24.0-1_aarch64.deb
 da2482c3c229e42720e9ca6d084f1885b572543e7092fa7caba596d893422f12  pool/main/c/curl/curl_8.24.0-1_x86_64.deb
 92c970951a9e9720ad604398a0ee927830885ecfd47f4a77243934e268ce4bf7  pool/main/d/dash/dash_0.5.13.6_aarch64.deb
@@ -107,10 +107,10 @@ be2afa390efbf26cc5a6329193b7f9a07ca49994ffe2db51e08aa5c131ea573f  pool/main/libs
 19c88f1f6edae58463be895bd17caf39eafe8c10fdef4d1955bc0fae1859d8ea  pool/main/libu/libunbound/libunbound_1.26.3-1_x86_64.deb
 8853ca1421d6472046a0683d53084b26db1caa50a3aa2bf6422a1276c7dba69b  pool/main/libu/libunistring/libunistring_1.5_aarch64.deb
 261efedb55f20f18ea943a78f35d89791a4805e80684bdab39dc15a8f9a93af8  pool/main/libu/libunistring/libunistring_1.5_x86_64.deb
-7393f369009be189b3d4ec1f9b16ebd57621d6a1b22949ae07685573950d1f37  pool/main/n/ncurses-ui-libs/ncurses-ui-libs_6.6.20260307+really6.5.20250830_aarch64.deb
-1193618e18f579eb86064e00648d80648eaec5da70c0a5b944ac1315d209d16e  pool/main/n/ncurses-ui-libs/ncurses-ui-libs_6.6.20260307+really6.5.20250830_x86_64.deb
-f44bbfdc3d42ec0217bffa978309390e59cea5a48a9a83226d4a496c42ad0b99  pool/main/n/ncurses/ncurses_6.6.20260307+really6.5.20250830_aarch64.deb
-3f30f53c6a41c8450d146d4d42611a44be6ba0a8de1e8bb4dc903109a5fc3ff1  pool/main/n/ncurses/ncurses_6.6.20260307+really6.5.20250830_x86_64.deb
+d244fc4f48ddf44143d2916223ac286ce334d0ceb56a1560a59ae9ad5bffcf11  pool/main/n/ncurses-ui-libs/ncurses-ui-libs_6.6.20260307+really6.5.20250830-1_aarch64.deb
+48de83366cdd9338b26f672e57407e65cb96e374d1cc5da8b3428fb3e3d9443e  pool/main/n/ncurses-ui-libs/ncurses-ui-libs_6.6.20260307+really6.5.20250830-1_x86_64.deb
+117239b4b6c9b759c558ef59951084213645a247d6cb3069288e3d76d8a61d57  pool/main/n/ncurses/ncurses_6.6.20260307+really6.5.20250830-1_aarch64.deb
+2e7c0d535c343f235eac5a6df627fba7907525018def0af76354716f6f25d0ba  pool/main/n/ncurses/ncurses_6.6.20260307+really6.5.20250830-1_x86_64.deb
 7fc9cc8ce4e8212cabb70d782dbfdebffab1a42a5f9aee15b706be19e51a5368  pool/main/o/openssl/openssl_1:4.1.1_aarch64.deb
 df37942cf8c626a925392607e920c1ba4e2afd6ff7a38c9b601bbce30c4e240c  pool/main/o/openssl/openssl_1:4.1.1_x86_64.deb
 8efc6eb4dc623d669ede8da9c05a52e263ea676d394cc6560cfade0d55ffdcf4  pool/main/o/openssl3/openssl3_3.6.5_aarch64.deb
