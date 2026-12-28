@@ -12,6 +12,7 @@ it.each([false, true])('removes its private copy while retaining the original ap
     await writeFile(file, 'retained application')
     const operation = withPackagedSmokePath(original, async (path) => {
       alias = path
+      expect(path).toBe(await realpath(path))
       expect(await realpath(path)).not.toBe(await realpath(original))
       expect(await readFile(join(path, 'payload.txt'), 'utf8')).toBe('retained application')
       if (fail) throw new Error('verification failed')

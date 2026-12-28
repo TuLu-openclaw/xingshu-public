@@ -1,5 +1,5 @@
 /** Short Windows paths for native DLL loading during packaged-runtime verification. */
-import { cp, mkdtemp, rm } from 'node:fs/promises'
+import { cp, mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
@@ -18,7 +18,9 @@ export async function withPackagedSmokePath<T>(application: string, verify: (pat
   const alias = join(parent, 'app')
   try {
     await cp(resolve(application), alias, { recursive: true, dereference: true, preserveTimestamps: true })
-    return await verify(alias)
+    // A Windows 8.3 temp alias (for example RUNNER~1) and its long spelling can load two copies
+    // of the same ESM module. Verify the copy under its canonical spelling, still at the short path.
+    return await verify(await realpath(alias))
   } finally {
     await rm(parent, { recursive: true, force: true })
   }
